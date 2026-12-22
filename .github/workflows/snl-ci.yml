@@ -588,7 +588,7 @@ jobs:
           ctest -V -E 'NextSilicon1A|Kokkos_CoreUnitTest_Default$' --timeout 3600
 
   SNL_Required_Checks:
-    if: always()
+    if: ${{ !cancelled() }}
     name: SNL_Required_Checks
     # bash command to collect this: [grep "name: SNL_" snl-ci.yml | awk '{print "      - "$3}']
     needs:
